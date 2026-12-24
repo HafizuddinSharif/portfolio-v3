@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hafizuddin Sharif’s portfolio
 
-## Getting Started
+The portfolio is a static Astro site. It uses TypeScript, Tailwind CSS, and a collection of MDX posts stored in this repository.
 
-First, run the development server:
+## Run locally
 
-```bash
+Use the Node.js version in `.nvmrc`, then install the project dependencies.
+
+```sh
+nvm use
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Run `npm run check` for Astro and TypeScript diagnostics, `npm run build` to build `dist/`, and `npm run preview` to preview that build.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Publish a post
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Add a file such as `src/content/blog/building-with-astro.mdx`. Its filename becomes the slug.
+2. Add a title, description, and publication date. Write the post below the frontmatter.
 
-## Learn More
+   ```mdx
+   ---
+   title: "Building with Astro"
+   description: "What I learned moving my portfolio to Astro."
+   pubDate: "2026-12-24"
+   ---
 
-To learn more about Next.js, take a look at the following resources:
+   Write your post here.
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Preview it with `npm run dev`. Commit and push it to GitHub. A branch push can build a Cloudflare preview. When the post lands on `main`, Cloudflare publishes it to production.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The post appears at `/blog/building-with-astro/`. Astro updates the blog index and shows the three latest posts on the homepage.
 
-## Deploy on Vercel
+## Cloudflare Pages settings
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Import the GitHub repository into **Cloudflare Pages** using Git integration, and use these build settings.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Setting | Value |
+| --- | --- |
+| Production branch | `main` |
+| Root directory | Repository root |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+
+Cloudflare reads `.nvmrc` for the Node.js version. The site uses `https://www.hafizuddinsharif.com` for canonical URLs. Set the optional `SITE_URL` build variable if deploying to a different primary domain.

@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "DM Sans Variable", system-ui, sans-serif;
+  --color-paper: #f7f8fc;
+  --color-ink: #21213a;
+  --color-muted: #555875;
+  --color-accent: #38358a;
+  --color-line: #d8daea;
+  --color-notepad: #e9eafd;
+}
+
+@layer base {
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: #d6d3ff;
+    color: var(--color-ink);
+  }
+}
+
+@layer components {
+  .shell {
+    width: min(calc(100% - 2.5rem), 66rem);
+    margin-inline: auto;
+  }
+
+  .text-link {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-color: #9594c5;
+    text-underline-offset: 0.22em;
+  }
+
+  .text-link:hover {
+    text-decoration-color: currentColor;
+  }
+
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+  }
+
+  .skip-link {
+    position: fixed;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 1;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--color-accent);
+    color: white;
+    translate: 0 -150%;
+  }
+
+  .skip-link:focus {
+    translate: 0;
+  }
+}

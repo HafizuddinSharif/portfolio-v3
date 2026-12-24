@@ -1,0 +1,71 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatPostDate, postHref } from "../lib/blog";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  headingLevel?: "h2" | "h3";
+}
+
+const { posts, headingLevel: Heading = "h3" } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <ul class="post-list" role="list">
+    {posts.map((post) => (
+      <li class="post-list-item">
+        <div>
+          <Heading class="font-display text-2xl font-semibold tracking-tight">
+            <a class="post-title" href={postHref(post)}>{post.data.title}</a>
+          </Heading>
+          <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+            {post.data.description}
+          </p>
+        </div>
+        <time class="text-sm text-muted tabular-nums" datetime={post.data.pubDate.toISOString()}>
+          {formatPostDate(post.data.pubDate)}
+        </time>
+      </li>
+    ))}
+  </ul>
+) : (
+  <p class="empty-writing">No posts yet.</p>
+)}
+
+<style>
+  .post-list-item {
+    display: grid;
+    gap: 0.625rem;
+    border-block-start: 1px solid var(--color-line);
+    padding-block: 1.125rem;
+  }
+
+  .post-list-item:last-child {
+    border-block-end: 1px solid var(--color-line);
+  }
+
+  .post-title {
+    text-underline-offset: 0.18em;
+  }
+
+  .post-title:hover {
+    text-decoration: underline;
+  }
+
+  .empty-writing {
+    border-block: 1px solid var(--color-line);
+    color: var(--color-muted);
+    padding-block: 1.125rem;
+  }
+
+  @media (min-width: 40rem) {
+    .post-list-item {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 1.5rem;
+    }
+
+    time {
+      margin-block-start: 0.35rem;
+    }
+  }
+</style>
