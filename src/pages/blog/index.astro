@@ -1,0 +1,17 @@
+---
+import PostList from "../../components/PostList.astro";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { getPosts } from "../../lib/blog";
+
+const posts = await getPosts();
+---
+
+<SiteLayout title="Writing | Hafizuddin Sharif" description="Notes on building software by Hafizuddin Sharif.">
+  <div class="shell pb-20 pt-8 sm:pt-14">
+    <h1 class="font-display text-5xl font-bold leading-none tracking-[-0.065em] sm:text-7xl">Writing</h1>
+    <p class="mb-8 mt-4 max-w-prose text-lg text-muted">Notes on building software and things I learn along the way.</p>
+    <div class="max-w-4xl">
+      <PostList posts={posts} headingLevel="h2" />
+    </div>
+  </div>
+</SiteLayout>
