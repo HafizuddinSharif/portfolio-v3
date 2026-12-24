@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import kerisik from "../assets/kerisik.png";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="Projects | Hafizuddin Sharif" description="Explore Kerisik, a recipe manager for everyday cooking.">
+  <h1 class="page-heading">Selected projects</h1>
+
+  <article class="mt-8 border-t border-line pt-4">
+    <h2 id="kerisik" class="section-heading scroll-mt-6">Kerisik</h2>
+    <p class="reading-copy mb-3 mt-2 text-muted">
+      Save recipes, plan your meals, and turn your meal plan into a grocery list.
+    </p>
+    <a class="text-link text-sm font-semibold" href="https://kerisik-web.vercel.app">Visit Kerisik</a>
+    <Image
+      src={kerisik}
+      alt="Kerisik app screens showing a saved recipe collection and a weekly meal plan"
+      width={960}
+      widths={[400, 640, 960, 1280]}
+      sizes="(min-width: 48rem) min(40rem, calc(85vw - 8rem)), 92vw"
+      format="webp"
+      class="mt-5 h-auto w-full rounded-lg border border-line"
+    />
+  </article>
+
+  <article class="mt-8 border-t border-line pt-4">
+    <h2 id="dooit" class="section-heading scroll-mt-6">Dooit</h2>
+    <p class="reading-copy mb-3 mt-2 text-muted">
+      A financial tracker app for managing your finances.
+    </p>
+    <a class="text-link text-sm font-semibold" href="https://trydooit.app">Visit Dooit</a>
+  </article>
+</SiteLayout>

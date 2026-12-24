@@ -15,10 +15,10 @@ const { posts, headingLevel: Heading = "h3" } = Astro.props;
     {posts.map((post) => (
       <li class="post-list-item">
         <div>
-          <Heading class="font-display text-2xl font-semibold tracking-tight">
-            <a class="post-title" href={postHref(post)}>{post.data.title}</a>
+          <Heading class="font-display text-lg font-semibold">
+            <a class="text-link" href={postHref(post)}>{post.data.title}</a>
           </Heading>
-          <p class="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-muted sm:text-base">
+          <p class="mt-1 max-w-[52ch] leading-relaxed text-muted">
             {post.data.description}
           </p>
         </div>
@@ -35,37 +35,25 @@ const { posts, headingLevel: Heading = "h3" } = Astro.props;
 <style>
   .post-list-item {
     display: grid;
-    gap: 0.625rem;
+    gap: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .post-list-item + .post-list-item {
+    margin-block-start: 1rem;
     border-block-start: 1px solid var(--color-line);
-    padding-block: 1.125rem;
-  }
-
-  .post-list-item:last-child {
-    border-block-end: 1px solid var(--color-line);
-  }
-
-  .post-title {
-    text-underline-offset: 0.18em;
-  }
-
-  .post-title:hover {
-    text-decoration: underline;
+    padding-block-start: 1rem;
   }
 
   .empty-writing {
-    border-block: 1px solid var(--color-line);
     color: var(--color-muted);
-    padding-block: 1.125rem;
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 36rem) {
     .post-list-item {
       grid-template-columns: minmax(0, 1fr) auto;
+      align-items: baseline;
       gap: 1.5rem;
-    }
-
-    time {
-      margin-block-start: 0.35rem;
     }
   }
 </style>

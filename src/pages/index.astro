@@ -1,6 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import kerisik from "../assets/kerisik.png";
 import PostList from "../components/PostList.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { getPosts } from "../lib/blog";
@@ -10,134 +8,38 @@ const recentPosts = (await getPosts()).slice(0, 3);
 
 <SiteLayout
   title="Hafizuddin Sharif | Software Developer"
-  description="Hafizuddin Sharif’s personal site. Read his writing about building software and explore projects like Kerisik, a recipe manager."
+  description="Hafizuddin Sharif's personal site. Read his writing about building software and explore projects like Kerisik, a recipe manager."
 >
-  <div class="shell home">
-    <section class="intro" aria-labelledby="intro-title">
-      <h1 id="intro-title" class="name">
-        <span>Hafizuddin</span>
-        <span>Sharif</span>
-      </h1>
-      <div class="intro-copy">
-        <p class="font-display text-[clamp(1.65rem,3vw,2.25rem)] font-semibold leading-[1.13] tracking-[-0.04em]">
-          I build software and write about what I learn.
-        </p>
-        <p class="mt-4 max-w-[36ch] leading-relaxed text-muted">
-          I’m a software developer working in banking. I’m also building Kerisik, a recipe manager for everyday cooking.
-        </p>
-      </div>
-    </section>
+  <section aria-labelledby="intro-title">
+    <h1 id="intro-title" class="page-heading">Hafizuddin Sharif</h1>
+    <div class="intro-copy reading-copy">
+      <p>I'm a software developer working in banking. I <a class="text-link" href="/blog/">write about what I learn</a> while building software.</p>
+      <p>I'm also building <a class="text-link" href="/projects/#kerisik">Kerisik</a>, a recipe manager for everyday cooking and also <a class="text-link" href="/projects/#dooit">Dooit</a>, another financial tracker app.</p>
+    </div>
+  </section>
 
-    <section class="section-space" aria-labelledby="writing-title">
-      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
-        <h2 id="writing-title" class="section-heading">Recent writing</h2>
-        <a class="text-link text-sm font-semibold" href="/blog/">All posts</a>
-      </div>
-      <PostList posts={recentPosts} />
-    </section>
-
-    <section id="pastProjects" class="section-space scroll-mt-6" aria-labelledby="projects-title">
-      <h2 id="projects-title" class="section-heading mb-4">Selected projects</h2>
-      <article class="project">
-        <div class="project-copy">
-          <h3 class="font-display text-3xl font-bold tracking-tight">Kerisik</h3>
-          <p class="my-3 max-w-[31ch] leading-relaxed text-muted">
-            Save recipes, plan your meals, and turn your meal plan into a grocery list.
-          </p>
-          <a class="text-link text-sm font-semibold" href="https://kerisik-web.vercel.app">Visit Kerisik</a>
-        </div>
-        <Image
-          src={kerisik}
-          alt="Kerisik app screens showing a saved recipe collection and a weekly meal plan"
-          width={960}
-          widths={[440, 640, 960, 1440]}
-          sizes="(min-width: 69rem) 40rem, (min-width: 48rem) 60vw, calc(100vw - 2.5rem)"
-          format="webp"
-          class="project-image"
-        />
-      </article>
-    </section>
-  </div>
+  <section class="home-section" aria-labelledby="writing-title">
+    <div class="mb-4 flex flex-wrap items-baseline justify-between gap-x-5 gap-y-2">
+      <h2 id="writing-title" class="section-heading">Recent writing</h2>
+      <a class="text-link text-sm font-semibold" href="/blog/">All posts</a>
+    </div>
+    <PostList posts={recentPosts} />
+  </section>
 </SiteLayout>
 
 <style>
-  .home {
-    padding-block: 0.5rem 4.5rem;
-  }
-
-  .intro {
-    display: grid;
-    grid-template-columns: 1.35fr 1fr;
-    align-items: end;
-    gap: 2.5rem;
-    border: 1px solid #dbdcf2;
-    border-radius: 1.25rem;
-    background-color: var(--color-notepad);
-    background-image: repeating-linear-gradient(
-      to bottom,
-      transparent 0 29px,
-      rgb(72 69 134 / 8%) 29px 30px
-    );
-    padding: clamp(1.5rem, 5vw, 4rem);
-  }
-
-  .name {
-    display: grid;
-    width: fit-content;
-    font: 690 clamp(4.25rem, 8vw, 7rem) / 0.83 var(--font-display);
-    letter-spacing: -0.067em;
-  }
-
   .intro-copy {
-    border-inline-start: 2px solid #c2bfee;
-    padding-inline-start: 1.5rem;
+    max-width: 54ch;
+    margin-block-start: 1.5rem;
   }
 
-  .section-space {
-    margin-block-start: clamp(2.25rem, 5vw, 3.75rem);
+  .intro-copy p + p {
+    margin-block-start: 0.75rem;
   }
 
-  .project {
-    display: grid;
-    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
-    overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: 1rem;
-    background: #fff;
-  }
-
-  .project-copy {
-    align-self: center;
-    padding: clamp(1.25rem, 3.25vw, 2.5rem);
-  }
-
-  .project-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  @media (max-width: 47.99rem) {
-    .intro {
-      grid-template-columns: 1fr;
-      gap: 1.65rem;
-    }
-
-    .name {
-      font-size: clamp(2.9rem, 11vw, 5.5rem);
-    }
-
-    .intro-copy {
-      padding-inline-start: 1rem;
-    }
-
-    .project {
-      grid-template-columns: 1fr;
-    }
-
-    .project-image {
-      grid-row: 1;
-      height: auto;
-    }
+  .home-section {
+    margin-block-start: 2.5rem;
+    border-block-start: 1px solid var(--color-line);
+    padding-block-start: 1.25rem;
   }
 </style>
